@@ -10,10 +10,21 @@ import { container } from "tsyringe";
 import { Client, DIService, tsyringeDependencyRegistryEngine } from "discordx";
 import { importx, dirname } from "@discordx/importer";
 import { GatewayIntentBits } from "discord.js";
-
 import { env } from "#env";
+import { drizzle } from "drizzle-orm/libsql";
+import { DrizzleConnection } from "./db/BaseRepository.js";
+import { UsersRepository } from "./db/UsersRepository.js";
+import { usersTable } from "./db/schema.js";
 
 DIService.engine = tsyringeDependencyRegistryEngine.setInjector(container);
+
+container.register<DrizzleConnection>("drizzle", {
+    useValue: drizzle(env.DB_FILE_NAME, { logger: true })
+});
+
+container.register<UsersRepository>(UsersRepository, {
+    useValue: new UsersRepository(usersTable)
+});
 
 const client = new Client({
     intents: [

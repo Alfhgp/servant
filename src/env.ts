@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 const schema = z.object({
+    DB_FILE_NAME: z.string("DB_FILE_NAME is required").min(1),
     BOT_TOKEN: z.string("BOT_TOKEN is required").min(1),
     BOT_ID: z.string("BOT_ID is required").min(1),
     GUILD_ID: z.string().optional(),
