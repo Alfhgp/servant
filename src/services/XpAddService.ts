@@ -14,9 +14,6 @@ export class XpAddService {
     }
 
     handleMessage(message: OmitPartialGroupDMChannel<Message>) {
-        console.debug(this.usersQueue);
-        console.debug(this.userTimestamps);
-
         const userID = message.author.id;
         const messageTimestamp = message.createdTimestamp;
 
@@ -26,8 +23,6 @@ export class XpAddService {
         }
 
         const lastTimestamp = this.userTimestamps.get(userID) ?? 0;
-
-        console.debug(messageTimestamp - lastTimestamp);
 
         if (messageTimestamp - lastTimestamp >= 60000) {
             this.addUserToQueue(userID, messageTimestamp);
@@ -47,7 +42,6 @@ export class XpAddService {
 
     async runCronJob() {
         const drizzle: DrizzleConnection = container.resolve("drizzle");
-        console.log("Running XpAddService::runCronJob()");
 
         await drizzle.transaction(async (tx) => {
             for (const userID of this.usersQueue) {
@@ -62,7 +56,9 @@ export class XpAddService {
                     const newUser: NewUser = {
                         id: userID,
                         xp: 10,
-                        balance: 0
+                        balance: 0,
+                        bumps: 0,
+                        vip: 0
                     };
 
                     await tx.insert(usersTable).values(newUser);

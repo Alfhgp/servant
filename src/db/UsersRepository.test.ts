@@ -36,7 +36,11 @@ describe("create user and find by id", () => {
     const user: User = {
         id: "123456",
         balance: 0,
-        xp: 100
+        xp: 100,
+        bumps: 0,
+        vip: 0,
+        vip_until: null,
+        last_bump: null
     };
 
     it("create user", async () => {
@@ -70,7 +74,11 @@ describe("create and select user using createOrSelect", () => {
     const user: User = {
         id: "1234567",
         balance: 123,
-        xp: 1000
+        xp: 1000,
+        bumps: 0,
+        vip: 0,
+        vip_until: null,
+        last_bump: null
     };
 
     const filters: SQL[] = [
