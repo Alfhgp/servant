@@ -15,6 +15,8 @@ import { drizzle } from "drizzle-orm/libsql";
 import { DrizzleConnection } from "./db/BaseRepository.js";
 import { UsersRepository } from "./db/UsersRepository.js";
 import { usersTable } from "./db/schema.js";
+import { XpAddService } from "./services/XpAddService.js";
+import { CronService } from "./services/CronService.js";
 
 DIService.engine = tsyringeDependencyRegistryEngine.setInjector(container);
 
@@ -24,6 +26,14 @@ container.register<DrizzleConnection>("drizzle", {
 
 container.register<UsersRepository>(UsersRepository, {
     useValue: new UsersRepository(usersTable)
+});
+
+container.register<XpAddService>(XpAddService, {
+    useValue: new XpAddService()
+});
+
+container.register<CronService>(CronService, {
+    useValue: new CronService()
 });
 
 const client = new Client({
@@ -39,6 +49,10 @@ const client = new Client({
 });
 
 async function main() {
+    const xpAddService = container.resolve(XpAddService);
+    const cronService = container.resolve(CronService);
+    cronService.schedule("* * * * *", "give-text-xp", async () => await xpAddService.runCronJob());
+
     await importx(`${dirname(import.meta.url)}/{events,commands}/**/*.{ts,js}`);
     await client.login(env.BOT_TOKEN);
 }

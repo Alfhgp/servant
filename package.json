@@ -62,6 +62,7 @@
         "discord.js": "^14.28.1",
         "discordx": "^11.13.3",
         "drizzle-orm": "1.0.0-rc.6",
+        "node-cron": "^4.6.0",
         "reflect-metadata": "^0.2.2",
         "tsyringe": "^4.10.0",
         "zod": "^4.6.7"

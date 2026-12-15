@@ -1,5 +1,7 @@
 import { type ArgsOf, Client, Discord, On } from "discordx";
 import { EmbedBuilder } from "discord.js";
+import { container } from "tsyringe";
+import { XpAddService } from "../services/XpAddService.js";
 
 @Discord()
 export default class MessageCreateEvent {
@@ -7,6 +9,10 @@ export default class MessageCreateEvent {
     async onMessage([message]: ArgsOf<"messageCreate">, _client: Client) {
         if (!Client || !_client) return; // só para o LINT não encher o saco
         if (message.author == message.client.user) return;
+        if (message.author.bot) return;
+
+        const xpAddService = container.resolve(XpAddService);
+        xpAddService.handleMessage(message);
 
         /* Responder a uma menção do bot */
         if (message.mentions.has(message.client.user)) {
