@@ -9,7 +9,7 @@
         "Discord"
     ],
     "author": "Alfheim",
-    "version": "1.1.0",
+    "version": "1.0.0",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/Alfhgp/servant.git"
@@ -29,7 +29,6 @@
         "start": "node --env-file .env .",
         "build": "npm run build:clean && npm run build:compile",
         "build:start": "npm run build && npm run start",
-        "build:start:nodb": "npm run build ; npm run start",
         "build:clean": "rimraf dist/",
         "build:compile": "tsc",
         "dev": "tsx --env-file .env src/index.ts",
