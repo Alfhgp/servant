@@ -1,6 +1,6 @@
 import { Discord, Slash, SlashOption, Guard } from "discordx";
 import { Category } from "@discordx/utilities";
-import { ApplicationCommandOptionType, type ChatInputCommandInteraction, type GuildMember } from "discord.js";
+import { ApplicationCommandOptionType, EmbedBuilder, type ChatInputCommandInteraction, type GuildMember } from "discord.js";
 
 import { BanPerm } from "#guards";
 import { res } from "#utils";
@@ -37,13 +37,35 @@ export default class BanCommand {
             return interaction.reply(res.red("Não posso banir este membro."));
         }
 
-        try {
+        /*try {
             await target.ban({ reason: `${member.user.username} | ${reason}` });
         } catch (error) {
             console.error(error);
             return interaction.reply(res.red(`Não foi possível banir ${target}.`));
-        }
+            }*/
 
-        await interaction.reply(res.green(`${member} baniu ${target} por *${reason}*.`));
+	const embed = new EmbedBuilder({
+	    title: "punição",
+	    fields: [
+		{
+		    name: "autor",
+		    value: `${member}`,
+		    inline: true
+		},
+		{
+		    name: "punido",
+		    value: `${target}`,
+		    inline: true
+		},
+		{
+		    name: "reason",
+		    value: reason,
+		    inline: false
+		}
+	    ],
+	    thumbnail: {url: `${target.user.avatarURL()}`},
+	    timestamp: new Date()
+	});
+        await interaction.reply({embeds: [embed]});
     }
 }
