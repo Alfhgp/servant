@@ -9,4 +9,3 @@ export default class GuildMemberRemove {
         await channel?.send(`${member} saiu do servidor.`);
     }
 }
-
