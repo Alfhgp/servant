@@ -1,4 +1,4 @@
-/*import { type ArgsOf, Discord, On } from "discordx";
+import { type ArgsOf, Discord, On } from "discordx";
 import { Events } from "discord.js";
 
 @Discord()
@@ -9,4 +9,3 @@ export default class GuildMemberRemove {
         await channel?.send(`${member} saiu do servidor.`);
     }
 }
- */
