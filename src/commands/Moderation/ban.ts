@@ -47,7 +47,7 @@ export default class BanCommand {
         } catch (error) {
             console.error(error);
             return interaction.reply(res.red(`Não foi possível banir ${target}.`));
-            }
+        }
 
         const embed = new EmbedBuilder({
             title: "punição",
